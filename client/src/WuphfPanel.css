@@ -1,0 +1,236 @@
+/* Palette: cream paper, manila folder tan, copier-toner black, a single
+   "urgent stamp" red used sparingly for the send button and failures. */
+.wuphf-panel {
+  --paper: #f7f3ea;
+  --manila: #d9c9a3;
+  --ink: #2b2722;
+  --ink-soft: #5b5448;
+  --stamp-red: #b3382c;
+  --ok-green: #4a7c4e;
+  --rule: #c9bb9c;
+
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 28px;
+  font-family: 'Courier New', 'Courier', monospace;
+  color: var(--ink);
+}
+
+.wuphf-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+
+.wuphf-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 18px;
+  transform: rotate(-6deg);
+  flex-shrink: 0;
+}
+
+.wuphf-header h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+}
+
+.wuphf-tagline {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.wuphf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wuphf-form label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.wuphf-form textarea {
+  font-family: inherit;
+  font-size: 14px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 10px;
+  resize: vertical;
+}
+
+.wuphf-form textarea:focus,
+.wuphf-checkbox input:focus-visible,
+.wuphf-form button:focus-visible {
+  outline: 2px solid var(--stamp-red);
+  outline-offset: 1px;
+}
+
+.wuphf-channels {
+  border: 1px dashed var(--rule);
+  border-radius: 2px;
+  padding: 10px 12px;
+  display: flex;
+  gap: 16px;
+}
+
+.wuphf-channels legend {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  padding: 0 4px;
+}
+
+.wuphf-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.wuphf-form button {
+  align-self: flex-start;
+  background: var(--stamp-red);
+  color: var(--paper);
+  border: none;
+  border-radius: 2px;
+  padding: 10px 22px;
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.wuphf-form button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.wuphf-form button:disabled {
+  background: var(--manila);
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+.wuphf-results {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wuphf-result {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 2px;
+  background: #fff;
+  border: 1px solid var(--rule);
+}
+
+.wuphf-result-icon {
+  font-weight: bold;
+  width: 14px;
+}
+
+.wuphf-result--success .wuphf-result-icon { color: var(--ok-green); }
+.wuphf-result--failed .wuphf-result-icon { color: var(--stamp-red); }
+.wuphf-result--pending .wuphf-result-icon { color: var(--ink-soft); }
+
+.wuphf-result-channel {
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+}
+
+.wuphf-result-detail {
+  color: var(--ink-soft);
+}
+
+.wuphf-history {
+  margin-top: 28px;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+
+.wuphf-history h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  margin: 0 0 10px;
+}
+
+.wuphf-history ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wuphf-history li {
+  border-bottom: 1px dashed var(--rule);
+  padding-bottom: 10px;
+}
+
+.wuphf-history-message {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.wuphf-history-channels {
+  display: flex;
+  gap: 6px;
+}
+
+.wuphf-pill {
+  font-size: 10px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+}
+
+.wuphf-pill--success { color: var(--ok-green); border-color: var(--ok-green); }
+.wuphf-pill--failed { color: var(--stamp-red); border-color: var(--stamp-red); }
+
+.wuphf-empty {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wuphf-form button { transition: none; }
+}
