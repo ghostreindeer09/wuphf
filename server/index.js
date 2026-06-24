@@ -3,11 +3,14 @@ const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
 const wuphfRoutes = require('./routes/wuphf');
+const { corsOptions } = require('./corsOptions');
 
 const app = express();
-app.use(cors());
-app.use(express.json());
 
+app.set('trust proxy', 1);
+
+app.use(cors(corsOptions));
+app.use(express.json());
 app.use('/api/wuphf', wuphfRoutes);
 
 const PORT = process.env.PORT || 5000;

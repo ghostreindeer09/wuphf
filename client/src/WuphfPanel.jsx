@@ -4,14 +4,13 @@ import './WuphfPanel.css';
 const API_BASE = process.env.REACT_APP_API_BASE || 'http://localhost:5000';
 
 const CHANNELS = [
-  { id: 'slack', label: 'Slack' },
   { id: 'email', label: 'Email' },
   { id: 'sms', label: 'SMS' },
 ];
 
 export default function WuphfPanel() {
   const [message, setMessage] = useState('');
-  const [selected, setSelected] = useState(['slack']);
+  const [selected, setSelected] = useState(['email']);
   const [sending, setSending] = useState(false);
   const [results, setResults] = useState(null); // null | array
   const [history, setHistory] = useState([]);

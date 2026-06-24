@@ -1,6 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const WuphfLog = require('../models/WuphfLog');
+const { wuphfLimiter } = require('../rateLimiter');
+const { validateWuphfRequest } = require('../validateWuphfRequest');
 
 // Map of channel name -> adapter module. Adding a new channel later
 // means: write server/channels/discord.js, add one line here, done.
@@ -10,15 +12,8 @@ const ADAPTERS = {
   sms: require('../channels/sms'),
 };
 
-router.post('/', async (req, res) => {
+router.post('/', wuphfLimiter, validateWuphfRequest, async (req, res) => {
   const { message, channels } = req.body;
-
-  if (!message || typeof message !== 'string') {
-    return res.status(400).json({ error: 'message (string) is required' });
-  }
-  if (!Array.isArray(channels) || channels.length === 0) {
-    return res.status(400).json({ error: 'channels must be a non-empty array' });
-  }
 
   const unknown = channels.filter((c) => !ADAPTERS[c]);
   if (unknown.length > 0) {
