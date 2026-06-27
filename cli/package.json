@@ -1,0 +1,12 @@
+{
+  "name": "wuphf-cli",
+  "version": "1.0.0",
+  "description": "WUPHF it from the terminal, in character.",
+  "bin": {
+    "wuphf": "./cli.js"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.5"
+  }
+}

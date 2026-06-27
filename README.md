@@ -10,6 +10,15 @@ Send a single message and blast it across multiple channels:
 
 One message in. Multiple notifications out.
 
+This repo contains three pieces that share one backend:
+
+```txt
+server/   the Express API — fans a message out across channels
+client/   the public website — compose a message, pick channels, send
+cli/      a personal terminal client — same backend, plus character
+          voices, Telegram, and a fake fax
+```
+
 ---
 
 ## Overview
@@ -58,6 +67,8 @@ server/channels/
 
 This keeps channel-specific code isolated while the routing layer remains completely generic.
 
+`cli/` follows the same instinct one level up: it's a second, independent client of the exact same `/api/wuphf` endpoint the website uses, rather than a fork or a separate service. Nothing in `server/` knows or cares whether a request came from the website's "WUPHF it" button or a terminal command — same rate limiter, same validation, same Slack/Email channels underneath.
+
 ---
 
 ## Setup
@@ -87,6 +98,23 @@ npx create-react-app .
 
 npm start
 ```
+
+### CLI
+
+```bash
+cd cli
+npm install
+
+cp .env.example .env
+# Add a free Groq API key (console.groq.com/keys) for character
+# voices, and a Telegram bot token (via @BotFather) if you want
+# Telegram delivery
+
+npm link
+wuphf characters
+```
+
+The CLI talks to the same deployed backend (`WUPHF_API_BASE` in its `.env`) — it doesn't need its own database, deployment, or hosting. See `cli/README.md` for full usage.
 
 ### Partial Configuration Is Fine
 
@@ -155,6 +183,18 @@ Twilio will reject improperly formatted numbers immediately.
 
 ---
 
+### 5. Add the CLI
+
+Once the backend and website are solid, `cli/` is a low-risk way to extend WUPHF without touching production:
+
+* **Character voices** — rewrites your message in the voice of an Office character (Michael, Dwight, Creed, and six others) using Groq's free tier, entirely client-side, before the message ever reaches the backend.
+* **Telegram** — a fourth delivery channel, but handled entirely in the CLI rather than added to the deployed backend, so it needs no new public env vars and no new attack surface.
+* **Fax** — a fake, theatrical "transmission," generating a styled HTML page that looks like a faxed document. Nothing is actually transmitted; it's pure bit.
+
+All three CLI features deliberately avoid touching `server/` — they either call the existing `/api/wuphf` endpoint exactly like the website does, or (Telegram, fax) skip the backend entirely and run client-side. The backend doesn't know personalities, Telegram, or fax exist.
+
+---
+
 ## Project Structure
 
 ```txt
@@ -180,6 +220,17 @@ client/
 └── src/
     ├── WuphfPanel.jsx
     └── WuphfPanel.css
+
+cli/
+├── characters/
+│   └── roster.js              # Voice descriptions per character
+├── fax/
+│   ├── buildFaxHTML.js        # Generates the fake fax document
+│   └── printFaxTransmission.js
+├── cli.js                     # send / fax / characters commands
+├── personality.js             # Groq-based character rewriting
+├── telegram.js                # Telegram Bot API adapter
+└── .env.example
 ```
 
 ---
@@ -191,6 +242,7 @@ client/
 * Failure isolation via `Promise.allSettled()`
 * Easy extensibility for future channels
 * Single responsibility for each adapter
+* New surface area (CLI, personalities, Telegram, fax) extends the system from the outside — through the same public endpoint, or entirely client-side — rather than growing the deployed backend's responsibilities
 
 ---
 

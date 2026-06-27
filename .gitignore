@@ -1,20 +1,19 @@
 # Dependencies
-node_modules/
-client/node_modules/
-server/node_modules/
+**/node_modules/
 
 # Environment variables
+**/.env
 .env
-server/.env
-client/.env
 
 # Build output
-build/
-client/build/
-dist/
+**/build/
+**/dist/
+
+# CLI-generated fax files (disposable test output)
+cli/wuphf-fax-*.html
 
 # OS/editor junk
-.DS_Store
+**/.DS_Store
 *.log
 npm-debug.log*
 
